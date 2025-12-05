@@ -1,0 +1,314 @@
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://paulahr11.app.n8n.cloud/webhook/b848d612-e6dc-4d26-a20a-e59929dbf755/chat'
+	});
+</script>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinguaLab – Plataforma de Prácticas Multilingües</title>
+  <meta name="description" content="LinguaLab: apoyo a estudiantes internacionales con retos semanales, tutorías y acompañamiento inteligente." />
+  <style>
+    /* Reset simple */
+    :root{
+      --bg:#f7f8fb; /* light background */
+      --card:#ffffff;
+      --accent:#ff7a2d; /* warm orange accent */
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.6);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, Arial, "Segoe UI", Roboto, sans-serif; background:linear-gradient(180deg,#fbfcff 0%,var(--bg)100%); color:#111827;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:var(--accent); text-decoration:none}
+    .container{max-width:var(--maxw); margin:0 auto; padding:24px}
+
+    /* Header / Navbar */
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:44px; height:44px; border-radius:8px; background:linear-gradient(135deg,#ff9a5a,#ff6a2d); display:flex; align-items:center; justify-content:center; color:white; font-weight:700}
+    nav a{margin-left:18px; color:var(--muted); font-weight:600}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:32px; align-items:center; padding:28px 0}
+    .hero-card{background:var(--card); border-radius:14px; padding:28px; box-shadow:0 8px 30px rgba(17,24,39,0.06);}
+    h1{font-size:clamp(28px,3.6vw,40px); margin:0 0 8px}
+    p.lead{color:var(--muted); margin:0 0 18px}
+    .cta{display:inline-flex; gap:10px; align-items:center; background:linear-gradient(90deg,var(--accent),#ff5a1a); color:#fff; padding:12px 18px; border-radius:10px; border:none; cursor:pointer; font-weight:700; box-shadow:0 8px 20px rgba(255,122,45,0.18); transition:transform .12s ease}
+    .cta:active{transform:translateY(1px)}
+    .secondary{background:transparent; border:1px solid #e6eef6; color:var(--muted); padding:10px 14px; border-radius:10px}
+
+    /* Card list */
+    .stats{display:flex; gap:12px; margin-top:14px}
+    .stat{background:linear-gradient(180deg,#ffffff,#fbfbff); padding:12px 14px; border-radius:10px; box-shadow:0 4px 14px rgba(16,24,40,0.04);}
+
+    /* Right column card */
+    .card-right{padding:18px; border-radius:12px; background:linear-gradient(180deg,#fff,#fcfcff); box-shadow:0 10px 30px rgba(16,24,40,0.06)}
+    .pill{display:inline-block; padding:6px 10px; background:rgba(255,122,45,0.12); color:var(--accent); border-radius:999px; font-weight:700; font-size:13px}
+    ul.features{list-style:none;padding:0;margin:12px 0 0}
+    ul.features li{padding:8px 0; border-bottom:1px solid #f1f5f9; color:#374151}
+
+    /* Sections */
+    section{padding:36px 0}
+    h2.section-title{font-size:20px;margin:0 0 12px}
+    .grid-3{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px}
+    .card{background:var(--card); padding:18px; border-radius:12px; box-shadow:0 8px 20px rgba(17,24,39,0.04)}
+    .card h3{margin:0 0 8px}
+    .card p{margin:0;color:var(--muted)}
+
+    /* Activities cards */
+    .activities{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px}
+    .activity{padding:16px; border-radius:12px; background:linear-gradient(180deg,#fff,#fcfcff); border:1px solid #f3f6fb}
+
+    /* Registration */
+    .register{display:grid; grid-template-columns:1fr 380px; gap:20px; align-items:start}
+    form.small{background:var(--card); padding:18px; border-radius:12px; box-shadow:0 10px 30px rgba(16,24,40,0.05)}
+    label{display:block; font-weight:600; margin:8px 0 6px; font-size:14px}
+    input,select,textarea{width:100%; padding:10px 12px; border-radius:8px; border:1px solid #e6eef6; font-size:14px}
+    button.submit{margin-top:10px; background:var(--accent); color:white; border:none; padding:10px 14px; border-radius:8px; cursor:pointer; font-weight:700}
+    .note{font-size:13px;color:var(--muted); margin-top:8px}
+
+    /* Footer */
+    footer{padding:18px 0; border-top:1px solid #eef2f7; color:var(--muted); font-size:14px}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .register{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    /* Subtle animations */
+    .fade-in{opacity:0; transform:translateY(6px); animation:fadeIn .6s ease forwards}
+    @keyframes fadeIn{to{opacity:1; transform:none}}
+
+    /* Accessibility focus */
+    .cta:focus, .submit:focus, input:focus, select:focus, textarea:focus{outline:3px solid rgba(255,122,45,0.18); outline-offset:3px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header / Navbar -->
+    <header>
+      <div class="brand">
+        <div class="logo">LL</div>
+        <div>
+          <strong>LinguaLab</strong><br>
+          <small style="color:var(--muted);font-weight:600">Plataforma de Prácticas Multilingües</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#que-es">¿Qué es?</a>
+        <a href="#objetivos">Objetivos</a>
+        <a href="#actividades">Actividades</a>
+        <a href="#registro">Registro</a>
+      </nav>
+      <div style="display:flex; gap:6px;">
+    <button onclick="changeLanguage('es')" style="padding:6px 10px; border:1px solid #e5e7eb; border-radius:6px; background:white; cursor:pointer;">ES</button>
+    <button onclick="changeLanguage('en')" style="padding:6px 10px; border:1px solid #e5e7eb; border-radius:6px; background:white; cursor:pointer;">EN</button>
+    <button onclick="changeLanguage('fr')" style="padding:6px 10px; border:1px solid #e5e7eb; border-radius:6px; background:white; cursor:pointer;">FR</button>
+  </div>
+</header>
+
+    <!-- Sección Hero -->
+    <main class="hero fade-in">
+      <section class="hero-card">
+        <p class="pill">Proyecto piloto · Universidad</p>
+        <h1 data-i18n="hero_title">LinguaLab – Plataforma de Prácticas Multilingües</h1>
+        <p class="lead" data-i18n="hero_sub">Apoyamos a estudiantes internacionales en su aprendizaje de idiomas mediante retos semanales, tutorías personalizadas y acompañamiento con un asistente inteligente.</p>
+        <div style="display:flex; gap:12px; align-items:center">
+          <button class="cta" id="ctaTop" data-i18n="cta">Quiero participar</button>
+          <button class="secondary" onclick="document.getElementById('que-es').scrollIntoView({behavior:'smooth'})"><span data-i18n="more_info">Más información</span></button>
+        </div>
+        <div class="stats" aria-hidden="true">
+          <div class="stat"><strong>4</strong><div style="font-size:13px;color:var(--muted)">Idiomas</div></div>
+          <div class="stat"><strong>8 semanas</strong><div style="font-size:13px;color:var(--muted)">Duración típica</div></div>
+          <div class="stat"><strong>24/7</strong><div style="font-size:13px;color:var(--muted)">Acompañamiento</div></div>
+        </div>
+      </section>
+
+      <aside class="card-right">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
+          <div>
+            <strong>Convocatoria abierta</strong>
+            <div style="color:var(--muted);font-size:13px">Cupos limitados por cohorte</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:800; color:#111827; font-size:22px">Gratis</div>
+            <div style="font-size:12px;color:var(--muted)">Prototipo académico</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <ul class="features">
+            <li>Retos semanales prácticos</li>
+            <li>Tutorías con hablantes nativos</li>
+            <li>Material y guías descargables</li>
+            <li>Asistente inteligente 24/7</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Sección ¿Qué es LinguaLab? -->
+    <section id="que-es">
+      <div class="container">
+        <h2 class="section-title" data-i18n="quees_title">¿Qué es LinguaLab?</h2>
+        <p class="note">LinguaLab es una iniciativa universitaria diseñada para acompañar a estudiantes internacionales durante su proceso de adaptación y aprendizaje de lenguas. El programa combina retos semanales de conversación, tutorías individualizadas, material descargable y un asistente inteligente para practicar fuera de clase. Está pensado como un prototipo académico que facilita la integración lingüística y cultural.</p>
+      </div>
+    </section>
+
+    <!-- Sección Objetivos del programa -->
+    <section id="objetivos">
+      <div class="container">
+        <h2 class="section-title" data-i18n="objetivos_title">Objetivos del programa</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Mejorar competencias comunicativas</h3>
+            <p>Desarrollar fluidez y confianza en contextos académicos y sociales.</p>
+          </div>
+          <div class="card">
+            <h3>Acompañar la adaptación</h3>
+            <p>Facilitar la integración cultural y la adaptación al entorno universitario.</p>
+          </div>
+          <div class="card">
+            <h3>Apoyo continuado</h3>
+            <p>Ofrecer recursos y tutorías para seguir el progreso individual.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Actividades y beneficios -->
+    <section id="actividades">
+      <div class="container">
+        <h2 class="section-title" data-i18n="actividades_title">Actividades y beneficios</h2>
+        <div class="activities">
+          <article class="activity">
+            <h3>Retos semanales de conversación</h3>
+            <p>Ejercicios prácticos, escenarios reales y micro-tasks para practicar cada semana con feedback.</p>
+          </article>
+          <article class="activity">
+            <h3>Tutorías personalizadas</h3>
+            <p>Sesiones individuales o en grupos reducidos con tutores y hablantes nativos.</p>
+          </article>
+          <article class="activity">
+            <h3>Material descargable</h3>
+            <p>Guías, audios, plantillas y listas de vocabulario para reforzar el aprendizaje autónomo.</p>
+          </article>
+          <article class="activity">
+            <h3>Acompañamiento 24/7</h3>
+            <p>Asistente inteligente para practicar, corregir y recibir sugerencias en cualquier momento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Registro -->
+    <section id="registro">
+      <div class="container">
+        <h2 class="section-title" data-i18n="registro_title">Registro</h2>
+        <div class="register">
+  <div style="width:100%;">
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScgJ5-SWEbHZeHngZDG5NNRa0ljthJHwjuNX12HFacPZ3ae4w/viewform?embedded=true" width="100%" height="1082" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+  </div>
+</div>
+          
+            </div>
+
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+        <div>© <strong>Universidad – LinguaLab</strong></div>
+        <div class="note">Prototipo académico para el curso de Automatización de Procesos.</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Scroll al formulario desde el CTA
+    document.getElementById('ctaTop').addEventListener('click', function(){
+      document.getElementById('registro').scrollIntoView({behavior:'smooth'});
+      // Enfocar el primer campo del formulario si está visible
+      setTimeout(()=>document.getElementById('name').focus(),600);
+    });
+
+    function handleLocalForm(e){
+      e.preventDefault();
+      // Demo: validar y mostrar confirmación simple (no envía datos a servidor)
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){
+        alert('Por favor completa nombre y correo.');
+        return;
+      }
+      // Simular envío
+      alert('¡Gracias, ' + name.split(' ')[0] + '! Tu solicitud ha sido registrada (prototipo).');
+      document.getElementById('localForm').reset();
+    }
+  
+
+/* === Multilenguaje ES/EN/FR añadido === */
+const translations = {
+  es: {
+    hero_title: "LinguaLab – Plataforma de Prácticas Multilingües",
+    hero_sub: "Apoyamos a estudiantes internacionales en su aprendizaje de idiomas mediante retos semanales, tutorías personalizadas y acompañamiento con un asistente inteligente.",
+    cta: "Quiero participar",
+    more_info: "Más información",
+    quees_title: "¿Qué es LinguaLab?",
+    objetivos_title: "Objetivos del programa",
+    actividades_title: "Actividades y beneficios",
+    registro_title: "Registro"
+  },
+  en: {
+    hero_title: "LinguaLab – Multilingual Practice Platform",
+    hero_sub: "We support international students in their language learning with weekly challenges, personalized tutoring, and intelligent assistance.",
+    cta: "I want to participate",
+    more_info: "More information",
+    quees_title: "What is LinguaLab?",
+    objetivos_title: "Program Objectives",
+    actividades_title: "Activities and Benefits",
+    registro_title: "Registration"
+  },
+  fr: {
+    hero_title: "LinguaLab – Plateforme de Pratiques Multilingues",
+    hero_sub: "Nous accompagnons les étudiants internationaux dans leur apprentissage des langues grâce à des défis hebdomadaires, du tutorat personnalisé et un accompagnement intelligent.",
+    cta: "Je veux participer",
+    more_info: "Plus d'informations",
+    quees_title: "Qu'est-ce que LinguaLab ?",
+    objetivos_title: "Objectifs du programme",
+    actividades_title: "Activités et avantages",
+    registro_title: "Inscription"
+  }
+};
+
+function changeLanguage(lang) {
+  const elements = document.querySelectorAll('[data-i18n]');
+  elements.forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+}
+
+</script>
+</body>
+</html>
